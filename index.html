@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111713">
+<title>Minecraft Concrete Calculator</title>
+<style>
+:root{color-scheme:dark;--bg:#101511;--panel:#19221c;--line:#304034;--text:#edf4ee;--muted:#9eafa1;--accent:#a7d5a9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#29402d 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{width:min(900px,calc(100% - 32px));margin:54px auto 70px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:10px 0 12px}.intro{color:var(--muted);max-width:620px;margin:0 0 30px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:18px}.panel{background:linear-gradient(145deg,#1c271f,#151d18);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0003}
+h2{font-size:16px;margin:0 0 18px}.field{margin:0 0 20px}label{display:block;font-size:13px;font-weight:700;color:#cbd8cd;margin-bottom:8px}
+input,select{width:100%;background:#0f1711;color:var(--text);border:1px solid #405344;border-radius:10px;padding:13px 14px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a7d5a922}
+.amount-row{display:grid;grid-template-columns:1fr 125px;gap:10px}.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:12px}
+.swatch{aspect-ratio:1;border:2px solid #ffffff25;border-radius:9px;cursor:pointer;position:relative;transition:.15s}.swatch:hover{transform:translateY(-2px)}.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}.swatch[aria-pressed=true]:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:white;font-weight:900;text-shadow:0 1px 4px #000}
+.selected{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:13px}.dot{width:18px;height:18px;border-radius:5px;border:1px solid #ffffff44}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.tag{font-size:11px;color:#d3ebc9;background:#2a4430;padding:5px 9px;border-radius:99px;font-weight:800}
+.total{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1}.total-label{color:var(--muted);font-size:12px;margin-top:5px}
+.resources{display:grid;gap:10px;margin:20px 0}.resource{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:#111a14;border:1px solid #2c3b30;border-radius:11px}.resource span{color:var(--muted);font-size:13px}.resource strong{font-size:17px;font-variant-numeric:tabular-nums}
+.note{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}.note strong{color:#dce9dd}.math{margin-top:18px;padding:13px;background:#111a14;border-radius:10px;color:var(--muted);font-size:12px}
+footer{text-align:center;color:#718174;font-size:12px;margin-top:24px}
+@media(max-width:700px){main{margin-top:32px}.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">CommunityCraft · Vanilla survival</div>
+  <h1>Concrete calculator</h1>
+  <p class="intro">Plan a build or price a bulk order. Choose a concrete color and quantity to calculate the sand, gravel, and dye needed for the crafting recipes.</p>
+  <div class="layout">
+    <section class="panel">
+      <h2>Configure your order</h2>
+      <div class="field">
+        <label for="amount">Concrete quantity</label>
+        <div class="amount-row">
+          <input id="amount" type="number" min="1" max="1000000" step="1" value="64" inputmode="numeric">
+          <select id="unit" aria-label="Quantity unit"><option value="blocks">Blocks</option><option value="stacks">Stacks (64)</option><option value="shulkers">Shulker boxes</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Concrete color</label>
+        <div class="swatches" id="swatches" role="group" aria-label="Concrete color"></div>
+        <div class="selected"><span class="dot" id="selectedDot"></span><span id="selectedName">White concrete</span></div>
+      </div>
+    </section>
+    <section class="panel" aria-live="polite">
+      <div class="result-head"><h2 style="margin:0">Required resources</h2><span class="tag">VANILLA RECIPE</span></div>
+      <div class="total" id="total">64</div><div class="total-label">concrete blocks requested</div>
+      <div class="resources">
+        <div class="resource"><div><strong id="sand">32</strong><br><span>Sand</span></div><span id="sandStacks">½ stack</span></div>
+        <div class="resource"><div><strong id="gravel">32</strong><br><span>Gravel</span></div><span id="gravelStacks">½ stack</span></div>
+        <div class="resource"><div><strong id="dye">8</strong><br><span id="dyeName">White dye</span></div><span>Crafting ingredient</span></div>
+      </div>
+      <div class="note"><strong id="powder">64 concrete powder</strong> will be crafted. Water converts powder into solid concrete. Crafting is in batches of 8, so a quantity that is not divisible by 8 produces extra blocks.</div>
+      <div class="math" id="math">8 crafting batches × (4 sand + 4 gravel + 1 dye)</div>
+    </section>
+  </div>
+  <footer>Calculations use the standard vanilla concrete powder recipe.</footer>
+</main>
+<script>
+const colors=[
+{name:"White",hex:"#e8e8e8"},{name:"Light Gray",hex:"#8d8d86"},{name:"Gray",hex:"#474f52"},{name:"Black",hex:"#191919"},
+{name:"Brown",hex:"#805432"},{name:"Red",hex:"#b02e26"},{name:"Orange",hex:"#f07613"},{name:"Yellow",hex:"#f9c627"},
+{name:"Lime",hex:"#80c71f"},{name:"Green",hex:"#5e7c16"},{name:"Cyan",hex:"#169c9c"},{name:"Light Blue",hex:"#3ab3da"},
+{name:"Blue",hex:"#3c44aa"},{name:"Purple",hex:"#8932b8"},{name:"Magenta",hex:"#c74ebd"},{name:"Pink",hex:"#f38baa"}
+];
+let selected="White";
+const swatches=document.getElementById("swatches");
+colors.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="swatch";b.style.background=c.hex;b.title=c.name;b.setAttribute("aria-label",c.name);b.setAttribute("aria-pressed",String(c.name===selected));b.addEventListener("click",()=>{selected=c.name;document.querySelectorAll(".swatch").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));update()});swatches.appendChild(b)});
+const fmt=n=>n.toLocaleString("en-US");
+function stackText(n){const whole=Math.floor(n/64),rem=n%64;if(!whole)return rem+" items";return whole+" stack"+(whole===1?"":"s")+(rem?" + "+rem:"")}
+function update(){
+ let raw=Math.floor(Number(document.getElementById("amount").value));if(!Number.isFinite(raw)||raw<1)raw=1;if(raw>1000000)raw=1000000;
+ const unit=document.getElementById("unit").value;const requested=unit==="stacks"?raw*64:unit==="shulkers"?raw*27*64:raw;
+ const batches=Math.ceil(requested/8),powder=batches*8,sand=batches*4,gravel=batches*4,dye=batches;
+ document.getElementById("total").textContent=fmt(requested);
+ document.getElementById("sand").textContent=fmt(sand);document.getElementById("gravel").textContent=fmt(gravel);document.getElementById("dye").textContent=fmt(dye);
+ document.getElementById("sandStacks").textContent=stackText(sand);document.getElementById("gravelStacks").textContent=stackText(gravel);
+ document.getElementById("dyeName").textContent=selected+" dye";document.getElementById("selectedName").textContent=selected+" concrete";
+ document.getElementById("selectedDot").style.background=colors.find(c=>c.name===selected).hex;
+ document.getElementById("powder").textContent=fmt(powder)+" concrete powder will be crafted.";
+ document.getElementById("math").textContent=fmt(batches)+" crafting batch"+(batches===1?"":"es")+" × (4 sand + 4 gravel + 1 "+selected.toLowerCase()+" dye)"+(powder>requested?" · "+fmt(powder-requested)+" extra powder":"");
+}
+document.getElementById("amount").addEventListener("input",update);document.getElementById("unit").addEventListener("change",update);update();
+</script>
+</body>
+</html>
