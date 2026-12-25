@@ -11,24 +11,24 @@
 .swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:14px 0 18px}.swatch{position:relative;min-width:0;aspect-ratio:1;border:2px solid #ffffff32;border-radius:9px;cursor:pointer;transition:transform .14s}.swatch:hover{transform:translateY(-2px)}.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}.swatch[aria-pressed=true]::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:white;font-weight:900;text-shadow:0 1px 5px #000}.swatch.has-quantity::before{content:"";position:absolute;width:7px;height:7px;right:3px;bottom:3px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px #111}
 .selected-color{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:15px;background:var(--panel2);border:1px solid #2e4033;border-radius:11px}.color-dot{width:24px;height:24px;flex:none;border-radius:6px;border:1px solid #ffffff66}.selected-color strong{display:block;font-size:14px}.selected-color small{display:block;color:var(--muted);font-size:11px}.selected-amount{margin-left:auto;text-align:right;font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}.selected-amount small{font-size:11px;font-weight:500}.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.step-btn{min-width:0;padding:11px 6px;border:1px solid #405646;border-radius:9px;background:#202f24;color:var(--text);font-weight:750;cursor:pointer}.step-btn:hover:not(:disabled){background:#2a4230;border-color:var(--accent)}.step-btn:disabled{opacity:.3;cursor:not-allowed}.step-btn.remove{color:var(--danger)}.step-btn.add{color:#d9f0da}
 .custom-area{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end;margin-top:15px}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}input[type=number],select{width:100%;min-width:0;padding:11px 12px;border-radius:9px;border:1px solid #405646;outline:none;background:#101913;color:var(--text)}input[type=number]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px #acd6ad2b}.action-btn{padding:11px 13px;border-radius:9px;cursor:pointer;border:1px solid #52765a;background:#294431;color:#edf7ed;font-weight:800;white-space:nowrap}.action-btn:hover{background:#35563d}.action-btn.remove{border-color:#725050;background:#3a2828;color:#f0d1d1}.action-btn.remove:hover{background:#513333}.utility-row{display:flex;justify-content:flex-end;margin-top:8px}.text-btn{border:0;padding:4px;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:12px;cursor:pointer}.text-btn:hover{color:var(--text)}
-.summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{padding:5px 9px;border-radius:99px;color:#d6ead7;background:#294431;font-size:10px;font-weight:850;letter-spacing:.06em;white-space:nowrap}.big-total{margin-top:12px;font-size:clamp(38px,5vw,50px);font-weight:900;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.diamond{color:var(--gold)}.sub-label{margin-top:5px;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.stat{min-width:0;padding:11px 9px;border:1px solid #2d4032;border-radius:10px;background:var(--panel2)}.stat strong{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}.stat span{display:block;color:var(--muted);font-size:11px}.bulk-box{margin:13px 0;padding:12px 13px;border:1px solid #625633;border-radius:10px;background:#292719;color:#e8dfbd;font-size:12px}.bulk-box strong{color:#fff0b4}.free-select{margin-top:10px}.free-select label{display:block;margin-bottom:5px;color:#e5d9a9;font-size:12px}.section{margin-top:19px}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.resource{min-width:0;padding:11px 9px;border:1px solid #2d4032;border-radius:10px;background:var(--panel2)}.resource strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.resource span{color:var(--muted);font-size:11px}.resource-note{color:var(--muted);font-size:11px;margin-top:8px}.list{display:grid;gap:7px;max-height:310px;overflow:auto;padding-right:2px}.order-line{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;border:1px solid #293b2e;border-radius:9px;background:var(--panel2)}.mini-dot{width:14px;height:14px;flex:none;border:1px solid #ffffff66;border-radius:4px}.line-name{min-width:76px;font-size:12px;font-weight:750}.line-qty{margin-left:auto;color:var(--muted);font-size:11px;text-align:right}.line-res{min-width:95px;color:#dfece0;font-size:11px;text-align:right;font-variant-numeric:tabular-nums}.empty{padding:14px;border:1px dashed #405646;border-radius:9px;background:var(--panel2);color:var(--muted);text-align:center;font-size:12px}.note{margin-top:17px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.note strong{color:#dce9dd}footer{margin-top:20px;color:#718275;font-size:11px;text-align:center}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:820px){.layout{grid-template-columns:1fr}}@media(max-width:500px){main{width:calc(100% - 20px);margin:19px auto 30px}.panel{padding:16px}.swatches{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.custom-area{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.action-btn{padding:11px 9px;font-size:13px}.stats,.resource-grid{gap:6px}.stat,.resource{padding:9px 7px}.stat strong,.resource strong{font-size:19px}.line-name{min-width:65px}.line-res{min-width:82px}}
+.summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{padding:5px 9px;border-radius:99px;color:#d6ead7;background:#294431;font-size:10px;font-weight:850;letter-spacing:.06em;white-space:nowrap}.big-total{margin-top:12px;font-size:clamp(38px,5vw,50px);font-weight:900;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.diamond{color:var(--gold)}.sub-label{margin-top:5px;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}.stat{min-width:0;padding:11px 9px;border:1px solid #2d4032;border-radius:10px;background:var(--panel2)}.stat strong{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}.stat span{display:block;color:var(--muted);font-size:11px}.bulk-box{margin:13px 0;padding:12px 13px;border:1px solid #625633;border-radius:10px;background:#292719;color:#e8dfbd;font-size:12px}.bulk-box strong{color:#fff0b4}.free-select{margin-top:10px}.free-select label{display:block;margin-bottom:5px;color:#e5d9a9;font-size:12px}.section{margin-top:19px}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.resource{min-width:0;padding:11px 9px;border:1px solid #2d4032;border-radius:10px;background:var(--panel2)}.resource strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.resource span{color:var(--muted);font-size:11px}.resource-note{color:var(--muted);font-size:11px;margin-top:8px}.list{display:grid;gap:7px;max-height:310px;overflow:auto;padding-right:2px}.order-line{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;border:1px solid #293b2e;border-radius:9px;background:var(--panel2)}.mini-dot{width:14px;height:14px;flex:none;border:1px solid #ffffff66;border-radius:4px}.line-name{min-width:76px;font-size:12px;font-weight:750}.line-qty{margin-left:auto;color:var(--muted);font-size:11px;text-align:right}.line-res{min-width:95px;color:#dfece0;font-size:11px;text-align:right;font-variant-numeric:tabular-nums}.empty{padding:14px;border:1px dashed #405646;border-radius:9px;background:var(--panel2);color:var(--muted);text-align:center;font-size:12px}.note{margin-top:17px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.note strong{color:#dce9dd}footer{margin-top:20px;color:#718275;font-size:11px;text-align:center}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}@media(max-width:500px){main{width:calc(100% - 20px);margin:19px auto 30px}.panel{padding:16px}.swatches{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.custom-area{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.action-btn{padding:11px 9px;font-size:13px}.stats,.resource-grid{gap:6px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat,.resource{padding:9px 7px}.stat strong,.resource strong{font-size:19px}.line-name{min-width:65px}.line-res{min-width:82px}}
 </style>
 </head>
 <body>
 <main>
   <div class="eyebrow">Personal tool · Minecraft concrete</div>
   <h1>Concrete order calculator</h1>
-  <p class="intro">Build a mixed-color concrete order, calculate the diamond price, and see exactly how much sand, gravel, and each dye you need. Bulk discounts apply to the total number of paid stacks across all colors.</p>
+  <p class="intro">Build a mixed-color concrete order, calculate the diamond price, and see exactly how much sand, gravel, and each dye you need. Enter the total stacks you need for each color. The calculator works out the paid and free stacks.</p>
   <div class="layout">
     <section class="panel" aria-labelledby="buildTitle">
       <h2 id="buildTitle">Build your order</h2>
-      <p class="help">Select a color, then add or remove stacks. Each color keeps its own quantity when you switch colors.</p>
+      <p class="help">Select a color, then set how many total stacks you need in that color. Free stacks count toward the requested quantity.</p>
       <div class="swatches" id="swatches" role="group" aria-label="Choose concrete color"></div>
       <div class="selected-color" aria-live="polite">
         <span class="color-dot" id="selectedDot"></span>
-        <div><strong id="selectedName">White concrete</strong><small>1 diamond per paid stack</small></div>
-        <div class="selected-amount"><span id="selectedAmount">0</span><small>paid stacks</small></div>
+        <div><strong id="selectedName">White concrete</strong><small>1 diamond per stack paid for</small></div>
+        <div class="selected-amount"><span id="selectedAmount">0</span><small>stacks requested</small></div>
       </div>
       <h3>Quick adjustments</h3>
       <div class="step-grid" id="stepControls">
@@ -53,15 +53,16 @@
     <section class="panel" aria-labelledby="summaryTitle" aria-live="polite">
       <div class="summary-head"><h2 id="summaryTitle" style="margin:0">Price summary</h2><span class="pill">DIAMONDS</span></div>
       <div class="big-total"><span id="diamondTotal">0</span> <span class="diamond">◆</span></div>
-      <div class="sub-label">diamonds to charge for the paid stacks</div>
+      <div class="sub-label">diamonds charged after the bulk discount</div>
       <div class="stats">
-        <div class="stat"><strong id="paidStacks">0</strong><span>Paid stacks</span></div>
-        <div class="stat"><strong id="freeStacks">0</strong><span>Free stacks</span></div>
-        <div class="stat"><strong id="deliveredStacks">0</strong><span>Total delivered</span></div>
+        <div class="stat"><strong id="requestedStacks">0</strong><span>Requested</span></div>
+        <div class="stat"><strong id="paidStacks">0</strong><span>Paid</span></div>
+        <div class="stat"><strong id="freeStacks">0</strong><span>Free</span></div>
+        <div class="stat"><strong id="deliveredStacks">0</strong><span>Delivered</span></div>
       </div>
-      <div class="bulk-box" id="bulkMessage"><strong>Bulk discount:</strong> Bulk orders are 9 or more paid stacks. Get 1 free stack for every 5 stacks bought.</div>
+      <div class="bulk-box" id="bulkMessage"><strong>Bulk discount:</strong> Bulk orders are 9 or more stacks requested. Get 1 free stack for every 5 stacks bought.</div>
       <div class="free-select" id="freeColorWrap" hidden>
-        <label for="freeColor">Color to use for the free stacks</label>
+        <label for="freeColor">Apply free stacks to this color first</label>
         <select id="freeColor"></select>
       </div>
       <div class="section">
@@ -71,13 +72,13 @@
           <div class="resource"><strong id="gravelTotal">0</strong><span>Gravel</span></div>
           <div class="resource"><strong id="dyeTotal">0</strong><span>Dye items</span></div>
         </div>
-        <div class="resource-note" id="resourceNote">Resource totals include any free stacks. One concrete stack requires 32 sand, 32 gravel, and 8 dye items.</div>
+        <div class="resource-note" id="resourceNote">Resource totals include all delivered stacks, including free stacks and any rounding adjustment.</div>
       </div>
       <div class="section">
         <h3>Order and dye breakdown</h3>
         <div class="list" id="colorBreakdown"><div class="empty">Your order is empty. Choose a color and add stacks to begin.</div></div>
       </div>
-      <div class="note"><strong>Recipe assumptions:</strong> 4 sand + 4 gravel + 1 matching dye crafts 8 concrete powder. Water converts powder into solid concrete. One stack is 64 blocks; one shulker is 27 stacks. Bulk eligibility is based on paid stacks across all colors. Free stacks are included in resource totals but are not charged.</div>
+      <div class="note"><strong>Recipe assumptions:</strong> 4 sand + 4 gravel + 1 matching dye crafts 8 concrete powder. Water converts powder into solid concrete. One stack is 64 blocks; one shulker is 27 stacks. The requested total triggers bulk pricing at 9 stacks. The calculator finds the lowest paid quantity that supplies at least the requested amount. If the reward creates an unavoidable extra stack, it is shown in the delivered quantity.</div>
     </section>
   </div>
   <footer>Personal calculator · No account, network connection, or external service required</footer>
@@ -90,7 +91,7 @@
    Prices are diamonds per 64-block stack.
 */
 const PRICE_PER_STACK = 1;
-const BULK_MINIMUM_PAID_STACKS = 9;
+const BULK_MINIMUM_REQUESTED_STACKS = 9;
 const PAID_STACKS_PER_FREE_STACK = 5;
 const BLOCKS_PER_STACK = 64;
 const STACKS_PER_SHULKER = 27;
@@ -190,18 +191,70 @@ function update() {
     const color = COLORS[index];
     button.setAttribute("aria-pressed", String(color.name === selectedColor));
     button.classList.toggle("has-quantity", quantities[color.name] > 0);
-    button.setAttribute("aria-label", "Select " + color.name + " concrete, " + format(quantities[color.name]) + " paid stacks");
+    button.setAttribute(
+      "aria-label",
+      "Select " + color.name + " concrete, " + format(quantities[color.name]) + " stacks requested"
+    );
   });
 
-  const paidStacks = COLORS.reduce((sum, color) => sum + quantities[color.name], 0);
-  const bulkQualified = paidStacks >= BULK_MINIMUM_PAID_STACKS;
-  const freeStacks = bulkQualified ? Math.floor(paidStacks / PAID_STACKS_PER_FREE_STACK) : 0;
-  const deliveredByColor = Object.fromEntries(COLORS.map(color => [
-    color.name,
-    quantities[color.name] + (freeStacks > 0 && color.name === freeStackColor ? freeStacks : 0)
-  ]));
+  // The user's quantities are desired delivered stacks, not paid stacks.
+  const requestedStacks = COLORS.reduce((sum, color) => sum + quantities[color.name], 0);
+  const bulkQualified = requestedStacks >= BULK_MINIMUM_REQUESTED_STACKS;
+
+  // Find the smallest paid quantity whose paid + free stacks meets/exceeds the request.
+  // The 9-stack bulk threshold is based on the requested total. Below it, no discount applies.
+  let paidStacks = requestedStacks;
+  let freeStacks = 0;
+  if (bulkQualified) {
+    paidStacks = 0;
+    while (paidStacks + Math.floor(paidStacks / PAID_STACKS_PER_FREE_STACK) < requestedStacks) {
+      paidStacks++;
+    }
+    freeStacks = Math.floor(paidStacks / PAID_STACKS_PER_FREE_STACK);
+  }
 
   const deliveredStacks = paidStacks + freeStacks;
+  const roundingExtra = deliveredStacks - requestedStacks;
+  const activeColors = COLORS.filter(color => quantities[color.name] > 0);
+
+  // The selected color receives free stacks first; if it does not have enough
+  // requested stacks, the remaining free stacks are spread across other ordered colors.
+  if (!activeColors.some(color => color.name === freeStackColor) && activeColors.length) {
+    freeStackColor = activeColors.some(color => color.name === selectedColor)
+      ? selectedColor
+      : activeColors[0].name;
+  }
+
+  const priorityColors = activeColors.length
+    ? [
+        ...activeColors.filter(color => color.name === freeStackColor),
+        ...activeColors.filter(color => color.name !== freeStackColor)
+      ]
+    : [];
+
+  const freeByColor = Object.fromEntries(COLORS.map(color => [color.name, 0]));
+  let freeRemaining = freeStacks;
+  for (const color of priorityColors) {
+    const allocation = Math.min(quantities[color.name], freeRemaining);
+    freeByColor[color.name] = allocation;
+    freeRemaining -= allocation;
+  }
+
+  const paidByColor = Object.fromEntries(COLORS.map(color => [
+    color.name,
+    quantities[color.name] - freeByColor[color.name]
+  ]));
+  // Promotion steps can make some requested totals impossible to fill exactly.
+  // Charge for the smallest extra paid stack(s) needed and assign them to the priority color.
+  if (roundingExtra > 0 && priorityColors.length) {
+    paidByColor[priorityColors[0].name] += roundingExtra;
+  }
+
+  const deliveredByColor = Object.fromEntries(COLORS.map(color => [
+    color.name,
+    paidByColor[color.name] + freeByColor[color.name]
+  ]));
+
   const totalDiamonds = paidStacks * PRICE_PER_STACK;
   const recipesPerStack = BLOCKS_PER_STACK / BLOCKS_PER_RECIPE;
   const sandPerStack = recipesPerStack * SAND_PER_RECIPE;
@@ -212,6 +265,7 @@ function update() {
   const totalDyes = deliveredStacks * dyePerStack;
 
   $("diamondTotal").textContent = format(totalDiamonds);
+  $("requestedStacks").textContent = format(requestedStacks);
   $("paidStacks").textContent = format(paidStacks);
   $("freeStacks").textContent = format(freeStacks);
   $("deliveredStacks").textContent = format(deliveredStacks);
@@ -219,50 +273,58 @@ function update() {
   $("gravelTotal").textContent = format(totalGravel);
   $("dyeTotal").textContent = format(totalDyes);
   $("resourceNote").textContent = format(deliveredStacks * BLOCKS_PER_STACK) +
-    " concrete blocks total (" + format(deliveredStacks) + " stacks). Totals include free stacks.";
+    " concrete blocks total (" + format(deliveredStacks) + " stacks). Includes free stacks and any rounding adjustment.";
 
-  if (paidStacks === 0) {
-    $("bulkMessage").innerHTML = "<strong>Bulk discount:</strong> Bulk orders are 9 or more paid stacks. Get 1 free stack for every 5 stacks bought.";
+  if (requestedStacks === 0) {
+    $("bulkMessage").innerHTML = "<strong>Bulk discount:</strong> Orders requesting 9 or more total stacks qualify. For every 5 paid stacks, 1 stack is free.";
   } else if (!bulkQualified) {
-    const remaining = BULK_MINIMUM_PAID_STACKS - paidStacks;
-    $("bulkMessage").innerHTML = "<strong>Not bulk yet:</strong> Add " + format(remaining) + " more paid stack" + (remaining === 1 ? "" : "s") + " to reach the 9-stack minimum.";
+    const remaining = BULK_MINIMUM_REQUESTED_STACKS - requestedStacks;
+    $("bulkMessage").innerHTML = "<strong>Not bulk yet:</strong> Request " + format(remaining) +
+      " more stack" + (remaining === 1 ? "" : "s") + " to reach the 9-stack bulk minimum. No free stacks apply yet.";
   } else {
-    $("bulkMessage").innerHTML = "<strong>Bulk discount applied:</strong> " + format(freeStacks) + " free stack" + (freeStacks === 1 ? "" : "s") + " included. You pay only for the " + format(paidStacks) + " purchased stacks.";
+    let message = "<strong>Bulk discount applied:</strong> " + format(freeStacks) +
+      " free stack" + (freeStacks === 1 ? "" : "s") + ". You pay for " +
+      format(paidStacks) + " stacks and receive " + format(deliveredStacks) + " total.";
+    if (roundingExtra > 0) {
+      message += " The promotion works in whole-stack steps, so this is " + format(roundingExtra) +
+        " stack" + (roundingExtra === 1 ? "" : "s") + " more than requested.";
+    }
+    $("bulkMessage").innerHTML = message;
   }
 
-  $("freeColorWrap").hidden = freeStacks === 0;
-  if (freeStacks > 0) {
+  $("freeColorWrap").hidden = freeStacks === 0 || activeColors.length === 0;
+  if (freeStacks > 0 && activeColors.length) {
     const select = $("freeColor");
-    const previous = freeStackColor;
     select.replaceChildren();
-    COLORS.forEach(color => {
+    activeColors.forEach(color => {
       const option = document.createElement("option");
       option.value = color.name;
       option.textContent = color.name + " concrete";
       select.appendChild(option);
     });
-    select.value = previous;
+    select.value = freeStackColor;
   }
 
   const breakdown = $("colorBreakdown");
   breakdown.replaceChildren();
-  const activeColors = COLORS.filter(color => deliveredByColor[color.name] > 0);
-  if (activeColors.length === 0) {
+  const colorsToShow = COLORS.filter(color => deliveredByColor[color.name] > 0);
+  if (!colorsToShow.length) {
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = "Your order is empty. Choose a color and add stacks to begin.";
+    empty.textContent = "Your order is empty. Choose a color and add the total stacks you need.";
     breakdown.appendChild(empty);
   } else {
-    activeColors.forEach(color => {
-      const paid = quantities[color.name];
-      const free = freeStacks > 0 && color.name === freeStackColor ? freeStacks : 0;
-      const delivered = paid + free;
+    colorsToShow.forEach(color => {
+      const requested = quantities[color.name];
+      const paid = paidByColor[color.name];
+      const free = freeByColor[color.name];
+      const delivered = deliveredByColor[color.name];
       const line = document.createElement("div");
       line.className = "order-line";
       const dot = document.createElement("span"); dot.className = "mini-dot"; dot.style.backgroundColor = color.hex;
       const name = document.createElement("span"); name.className = "line-name"; name.textContent = color.name;
       const qty = document.createElement("span"); qty.className = "line-qty";
-      qty.textContent = format(paid) + " paid" + (free ? " + " + format(free) + " free" : "");
+      qty.textContent = format(requested) + " wanted · " + format(paid) + " paid · " + format(free) + " free → " + format(delivered);
       const res = document.createElement("span"); res.className = "line-res";
       res.textContent = format(delivered * dyePerStack) + " " + color.dye.toLowerCase();
       line.append(dot, name, qty, res);
