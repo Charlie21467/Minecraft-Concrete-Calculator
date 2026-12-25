@@ -3,188 +3,275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111713">
-<title>Minecraft Concrete Calculator</title>
+<meta name="theme-color" content="#101713">
+<title>Personal Concrete Order Calculator</title>
 <style>
-:root{color-scheme:dark;--bg:#101511;--panel:#19221c;--line:#304034;--text:#edf4ee;--muted:#9eafa1;--accent:#a7d5a9;--danger:#e0a0a0}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#29402d 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{width:min(1080px,calc(100% - 32px));margin:48px auto 64px}
-.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:10px 0 12px}
-.intro{color:var(--muted);max-width:720px;margin:0 0 28px}
-.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:18px;align-items:start}
-.panel{background:linear-gradient(145deg,#1c271f,#151d18);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0003;min-width:0}
-h2{font-size:16px;margin:0 0 16px}
-.section-help{font-size:12px;color:var(--muted);margin:-8px 0 14px}
-.swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;margin:14px 0 18px}
-.swatch{aspect-ratio:1;border:2px solid #ffffff25;border-radius:9px;cursor:pointer;position:relative;transition:transform .15s,border-color .15s;min-width:0}
-.swatch:hover{transform:translateY(-2px)}
-.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
-.swatch[aria-pressed=true]:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:white;font-weight:900;text-shadow:0 1px 5px #000}
-.selected-color{display:flex;align-items:center;gap:10px;padding:12px;background:#111a14;border:1px solid #2c3b30;border-radius:12px;margin-bottom:16px}
-.dot{width:22px;height:22px;border-radius:6px;border:1px solid #ffffff55;flex:none}
-.selected-color strong{display:block;font-size:14px}
-.selected-color small{display:block;color:var(--muted);font-size:12px}
-.current-amount{margin-left:auto;text-align:right;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
-.current-amount small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
-.controls{display:grid;gap:9px}
-.control-row{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:center;padding:9px 10px;background:#111a14;border:1px solid #2c3b30;border-radius:10px}
-.step-label{font-size:13px;font-weight:700;color:#dbe7dc}
-.step-label small{display:block;color:var(--muted);font-size:11px;font-weight:500}
-.step-btn{background:#202d23;color:var(--text);border:1px solid #405344;border-radius:8px;padding:9px 8px;font:inherit;font-weight:750;cursor:pointer;min-width:0;transition:background .15s,border-color .15s}
-.step-btn:hover:not(:disabled){background:#2b4030;border-color:var(--accent)}
-.step-btn:disabled{opacity:.32;cursor:not-allowed}
-.add-btn{color:#d9f2d9}
-.remove-btn{color:#f0c7c7}
-.reset-btn{background:transparent;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
-.reset-btn:hover{color:var(--text)}
-.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.tag{font-size:11px;color:#d3ebc9;background:#2a4430;padding:5px 9px;border-radius:99px;font-weight:800;white-space:nowrap}
-.total{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.total-label{color:var(--muted);font-size:12px;margin-top:5px}
-.resources{display:grid;gap:9px;margin:18px 0}
-.resource{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#111a14;border:1px solid #2c3b30;border-radius:11px}
-.resource span{color:var(--muted);font-size:12px}
-.resource strong{font-size:18px;font-variant-numeric:tabular-nums}
-.resource-detail{text-align:right;min-width:0}
-.breakdown{margin-top:20px}
-.breakdown h3{font-size:13px;margin:0 0 9px;color:#dbe7dc}
-.color-list{display:grid;gap:7px;max-height:260px;overflow:auto;padding-right:3px}
-.color-line{display:flex;align-items:center;gap:9px;padding:9px 10px;background:#111a14;border:1px solid #29382d;border-radius:9px;font-size:12px}
-.mini-dot{width:13px;height:13px;border:1px solid #ffffff55;border-radius:4px;flex:none}
-.color-line strong{font-size:12px;font-variant-numeric:tabular-nums}
-.color-line .line-detail{margin-left:auto;text-align:right;color:var(--muted)}
-.empty{padding:15px;text-align:center;color:var(--muted);background:#111a14;border:1px dashed #405344;border-radius:10px;font-size:13px}
-.note{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px;margin-top:18px}
-.note strong{color:#dce9dd}
-.math{margin-top:12px;padding:12px;background:#111a14;border-radius:10px;color:var(--muted);font-size:12px}
-footer{text-align:center;color:#718174;font-size:12px;margin-top:24px}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:780px){main{margin-top:32px}.layout{grid-template-columns:1fr}}
-@media(max-width:460px){main{width:min(100% - 22px,600px)}.panel{padding:17px}.swatches{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.control-row{grid-template-columns:1fr 1fr}.step-label{grid-column:1/-1}.reset-btn{grid-column:1/-1;text-align:right}.total{font-size:36px}}
+:root{color-scheme:dark;--bg:#101713;--panel:#19231d;--panel2:#121b15;--line:#304238;--text:#edf4ee;--muted:#a0b0a4;--accent:#acd6ad;--gold:#efd98e;--danger:#e8b6b6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#2b4933 0,transparent 58%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}main{width:min(1120px,calc(100% - 32px));margin:32px auto 48px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}h1{margin:8px 0 10px;font-size:clamp(29px,5vw,44px);line-height:1.08;letter-spacing:-.04em}.intro{max-width:800px;color:var(--muted);margin:0 0 22px}.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:18px;align-items:start}.panel{min-width:0;padding:21px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2a21,#151e18);box-shadow:0 18px 48px #0003}h2{margin:0 0 12px;font-size:17px}h3{margin:0 0 10px;font-size:13px;color:#dbe8dd}.help{margin:-5px 0 14px;color:var(--muted);font-size:12px}
+.swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:14px 0 18px}.swatch{position:relative;min-width:0;aspect-ratio:1;border:2px solid #ffffff32;border-radius:9px;cursor:pointer;transition:transform .14s}.swatch:hover{transform:translateY(-2px)}.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}.swatch[aria-pressed=true]::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:white;font-weight:900;text-shadow:0 1px 5px #000}.swatch.has-quantity::before{content:"";position:absolute;width:7px;height:7px;right:3px;bottom:3px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px #111}
+.selected-color{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:15px;background:var(--panel2);border:1px solid #2e4033;border-radius:11px}.color-dot{width:24px;height:24px;flex:none;border-radius:6px;border:1px solid #ffffff66}.selected-color strong{display:block;font-size:14px}.selected-color small{display:block;color:var(--muted);font-size:11px}.selected-amount{margin-left:auto;text-align:right;font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}.selected-amount small{font-size:11px;font-weight:500}.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.step-btn{min-width:0;padding:11px 6px;border:1px solid #405646;border-radius:9px;background:#202f24;color:var(--text);font-weight:750;cursor:pointer}.step-btn:hover:not(:disabled){background:#2a4230;border-color:var(--accent)}.step-btn:disabled{opacity:.3;cursor:not-allowed}.step-btn.remove{color:var(--danger)}.step-btn.add{color:#d9f0da}
+.custom-area{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end;margin-top:15px}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}input[type=number],select{width:100%;min-width:0;padding:11px 12px;border-radius:9px;border:1px solid #405646;outline:none;background:#101913;color:var(--text)}input[type=number]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px #acd6ad2b}.action-btn{padding:11px 13px;border-radius:9px;cursor:pointer;border:1px solid #52765a;background:#294431;color:#edf7ed;font-weight:800;white-space:nowrap}.action-btn:hover{background:#35563d}.action-btn.remove{border-color:#725050;background:#3a2828;color:#f0d1d1}.action-btn.remove:hover{background:#513333}.utility-row{display:flex;justify-content:flex-end;margin-top:8px}.text-btn{border:0;padding:4px;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:12px;cursor:pointer}.text-btn:hover{color:var(--text)}
+.summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{padding:5px 9px;border-radius:99px;color:#d6ead7;background:#294431;font-size:10px;font-weight:850;letter-spacing:.06em;white-space:nowrap}.big-total{margin-top:12px;font-size:clamp(38px,5vw,50px);font-weight:900;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.diamond{color:var(--gold)}.sub-label{margin-top:5px;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.stat{min-width:0;padding:11px 9px;border:1px solid #2d4032;border-radius:10px;background:var(--panel2)}.stat strong{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}.stat span{display:block;color:var(--muted);font-size:11px}.bulk-box{margin:13px 0;padding:12px 13px;border:1px solid #625633;border-radius:10px;background:#292719;color:#e8dfbd;font-size:12px}.bulk-box strong{color:#fff0b4}.free-select{margin-top:10px}.free-select label{display:block;margin-bottom:5px;color:#e5d9a9;font-size:12px}.section{margin-top:19px}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.resource{min-width:0;padding:11px 9px;border:1px solid #2d4032;border-radius:10px;background:var(--panel2)}.resource strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.resource span{color:var(--muted);font-size:11px}.resource-note{color:var(--muted);font-size:11px;margin-top:8px}.list{display:grid;gap:7px;max-height:310px;overflow:auto;padding-right:2px}.order-line{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;border:1px solid #293b2e;border-radius:9px;background:var(--panel2)}.mini-dot{width:14px;height:14px;flex:none;border:1px solid #ffffff66;border-radius:4px}.line-name{min-width:76px;font-size:12px;font-weight:750}.line-qty{margin-left:auto;color:var(--muted);font-size:11px;text-align:right}.line-res{min-width:95px;color:#dfece0;font-size:11px;text-align:right;font-variant-numeric:tabular-nums}.empty{padding:14px;border:1px dashed #405646;border-radius:9px;background:var(--panel2);color:var(--muted);text-align:center;font-size:12px}.note{margin-top:17px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.note strong{color:#dce9dd}footer{margin-top:20px;color:#718275;font-size:11px;text-align:center}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}@media(max-width:500px){main{width:calc(100% - 20px);margin:19px auto 30px}.panel{padding:16px}.swatches{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.custom-area{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.action-btn{padding:11px 9px;font-size:13px}.stats,.resource-grid{gap:6px}.stat,.resource{padding:9px 7px}.stat strong,.resource strong{font-size:19px}.line-name{min-width:65px}.line-res{min-width:82px}}
 </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">CommunityCraft · Vanilla survival</div>
-  <h1>Concrete calculator</h1>
-  <p class="intro">Build an order with any combination of concrete colors. Select a color, then add or remove blocks in convenient amounts. Resource totals update across every color.</p>
+  <div class="eyebrow">Personal tool · Minecraft concrete</div>
+  <h1>Concrete order calculator</h1>
+  <p class="intro">Build a mixed-color concrete order, calculate the diamond price, and see exactly how much sand, gravel, and each dye you need. Bulk discounts apply to the total number of paid stacks across all colors.</p>
   <div class="layout">
-    <section class="panel" aria-labelledby="configureHeading">
-      <h2 id="configureHeading">Build your order</h2>
-      <p class="section-help">Choose a color to edit its quantity. You can add several colors to the same order.</p>
-      <div class="swatches" id="swatches" role="group" aria-label="Select a concrete color"></div>
+    <section class="panel" aria-labelledby="buildTitle">
+      <h2 id="buildTitle">Build your order</h2>
+      <p class="help">Select a color, then add or remove stacks. Each color keeps its own quantity when you switch colors.</p>
+      <div class="swatches" id="swatches" role="group" aria-label="Choose concrete color"></div>
       <div class="selected-color" aria-live="polite">
-        <span class="dot" id="selectedDot"></span>
-        <div><strong id="selectedName">White concrete</strong><small>Currently selected color</small></div>
-        <div class="current-amount"><span id="selectedAmount">0</span><small>blocks</small></div>
+        <span class="color-dot" id="selectedDot"></span>
+        <div><strong id="selectedName">White concrete</strong><small>1 diamond per paid stack</small></div>
+        <div class="selected-amount"><span id="selectedAmount">0</span><small>paid stacks</small></div>
       </div>
-      <div class="controls" id="controls" aria-label="Adjust selected color quantity">
-        <div class="control-row"><div class="step-label">1 block</div><button class="step-btn remove-btn" data-delta="-1" disabled>− Remove 1</button><button class="step-btn add-btn" data-delta="1">+ Add 1</button></div>
-        <div class="control-row"><div class="step-label">16 blocks</div><button class="step-btn remove-btn" data-delta="-16" disabled>− Remove 16</button><button class="step-btn add-btn" data-delta="16">+ Add 16</button></div>
-        <div class="control-row"><div class="step-label">1 stack<small>64 blocks</small></div><button class="step-btn remove-btn" data-delta="-64" disabled>− Remove 1 stack</button><button class="step-btn add-btn" data-delta="64">+ Add 1 stack</button></div>
-        <div class="control-row"><div class="step-label">9 stacks<small>576 blocks</small></div><button class="step-btn remove-btn" data-delta="-576" disabled>− Remove 9 stacks</button><button class="step-btn add-btn" data-delta="576">+ Add 9 stacks</button></div>
-        <div class="control-row"><div class="step-label">1 shulker<small>27 stacks · 1,728 blocks</small></div><button class="step-btn remove-btn" data-delta="-1728" disabled>− Remove 1 shulker</button><button class="step-btn add-btn" data-delta="1728">+ Add 1 shulker</button></div>
+      <h3>Quick adjustments</h3>
+      <div class="step-grid" id="stepControls">
+        <button type="button" class="step-btn remove" data-delta="-1">−1 stack</button>
+        <button type="button" class="step-btn add" data-delta="1">+1 stack</button>
+        <button type="button" class="step-btn remove" data-delta="-9">−9 stacks</button>
+        <button type="button" class="step-btn add" data-delta="9">+9 stacks</button>
+        <button type="button" class="step-btn remove" data-delta="-shulker">−1 shulker</button>
+        <button type="button" class="step-btn add" data-delta="shulker">+1 shulker</button>
       </div>
-      <div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" class="reset-btn" id="clearSelected">Clear selected color</button></div>
+      <div class="custom-area">
+        <div class="field"><label for="customAmount">Custom amount (stacks)</label><input id="customAmount" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+        <button type="button" class="action-btn remove" id="removeCustom">Remove</button>
+        <button type="button" class="action-btn" id="addCustom">Add</button>
+      </div>
+      <div class="utility-row">
+        <button type="button" class="text-btn" id="clearSelected">Clear selected color</button>
+        <button type="button" class="text-btn" id="clearAll" style="margin-left:12px">Clear entire order</button>
+      </div>
     </section>
 
-    <section class="panel" aria-live="polite" aria-labelledby="resourcesHeading">
-      <div class="result-head"><h2 id="resourcesHeading" style="margin:0">Required resources</h2><span class="tag">VANILLA RECIPE</span></div>
-      <div class="total" id="total">0</div><div class="total-label">concrete blocks requested across all colors</div>
-      <div class="resources">
-        <div class="resource"><div><strong id="sand">0</strong><br><span>Sand</span></div><div class="resource-detail"><span id="sandStacks">0 items</span></div></div>
-        <div class="resource"><div><strong id="gravel">0</strong><br><span>Gravel</span></div><div class="resource-detail"><span id="gravelStacks">0 items</span></div></div>
-        <div class="resource"><div><strong id="dyeTotal">0</strong><br><span>Total dye</span></div><div class="resource-detail"><span>See color breakdown below</span></div></div>
+    <section class="panel" aria-labelledby="summaryTitle" aria-live="polite">
+      <div class="summary-head"><h2 id="summaryTitle" style="margin:0">Price summary</h2><span class="pill">DIAMONDS</span></div>
+      <div class="big-total"><span id="diamondTotal">0</span> <span class="diamond">◆</span></div>
+      <div class="sub-label">diamonds to charge for the paid stacks</div>
+      <div class="stats">
+        <div class="stat"><strong id="paidStacks">0</strong><span>Paid stacks</span></div>
+        <div class="stat"><strong id="freeStacks">0</strong><span>Free stacks</span></div>
+        <div class="stat"><strong id="deliveredStacks">0</strong><span>Total delivered</span></div>
       </div>
-      <div class="breakdown">
-        <h3>Order by color</h3>
-        <div class="color-list" id="colorList"><div class="empty">Your order is empty. Select a color and add blocks to begin.</div></div>
+      <div class="bulk-box" id="bulkMessage"><strong>Bulk discount:</strong> Bulk orders are 9 or more paid stacks. Get 1 free stack for every 5 stacks bought.</div>
+      <div class="free-select" id="freeColorWrap" hidden>
+        <label for="freeColor">Color to use for the free stacks</label>
+        <select id="freeColor"></select>
       </div>
-      <div class="note"><strong id="powder">0 concrete powder will be crafted.</strong> Water converts powder into solid concrete. Each color is crafted separately in batches of 8, so each color may produce up to 7 extra powder.</div>
-      <div class="math" id="math">Each batch uses 4 sand + 4 gravel + 1 dye.</div>
+      <div class="section">
+        <h3>Required resources</h3>
+        <div class="resource-grid">
+          <div class="resource"><strong id="sandTotal">0</strong><span>Sand</span></div>
+          <div class="resource"><strong id="gravelTotal">0</strong><span>Gravel</span></div>
+          <div class="resource"><strong id="dyeTotal">0</strong><span>Dye items</span></div>
+        </div>
+        <div class="resource-note" id="resourceNote">Resource totals include any free stacks. One concrete stack requires 32 sand, 32 gravel, and 8 dye items.</div>
+      </div>
+      <div class="section">
+        <h3>Order and dye breakdown</h3>
+        <div class="list" id="colorBreakdown"><div class="empty">Your order is empty. Choose a color and add stacks to begin.</div></div>
+      </div>
+      <div class="note"><strong>Recipe assumptions:</strong> 4 sand + 4 gravel + 1 matching dye crafts 8 concrete powder. Water converts powder into solid concrete. One stack is 64 blocks; one shulker is 27 stacks. Bulk eligibility is based on paid stacks across all colors. Free stacks are included in resource totals but are not charged.</div>
     </section>
   </div>
-  <footer>Calculations use the standard vanilla concrete powder recipe.</footer>
+  <footer>Personal calculator · No account, network connection, or external service required</footer>
 </main>
 <script>
-const colors=[
-{name:"White",hex:"#e8e8e8"},{name:"Light Gray",hex:"#8d8d86"},{name:"Gray",hex:"#474f52"},{name:"Black",hex:"#191919"},
-{name:"Brown",hex:"#805432"},{name:"Red",hex:"#b02e26"},{name:"Orange",hex:"#f07613"},{name:"Yellow",hex:"#f9c627"},
-{name:"Lime",hex:"#80c71f"},{name:"Green",hex:"#5e7c16"},{name:"Cyan",hex:"#169c9c"},{name:"Light Blue",hex:"#3ab3da"},
-{name:"Blue",hex:"#3c44aa"},{name:"Purple",hex:"#8932b8"},{name:"Magenta",hex:"#c74ebd"},{name:"Pink",hex:"#f38baa"}
+"use strict";
+
+/* =========================== SETTINGS ===========================
+   Edit these values if your shop rules or recipe assumptions change.
+   Prices are diamonds per 64-block stack.
+*/
+const PRICE_PER_STACK = 1;
+const BULK_MINIMUM_PAID_STACKS = 9;
+const PAID_STACKS_PER_FREE_STACK = 5;
+const BLOCKS_PER_STACK = 64;
+const STACKS_PER_SHULKER = 27;
+// Vanilla recipe: 4 sand + 4 gravel + 1 dye = 8 concrete powder.
+const SAND_PER_RECIPE = 4;
+const GRAVEL_PER_RECIPE = 4;
+const DYE_PER_RECIPE = 1;
+const BLOCKS_PER_RECIPE = 8;
+/* ================================================================ */
+
+const COLORS = [
+  {name:"White",hex:"#e8e8e8",dye:"White dye"},
+  {name:"Light Gray",hex:"#8d8d86",dye:"Light gray dye"},
+  {name:"Gray",hex:"#474f52",dye:"Gray dye"},
+  {name:"Black",hex:"#191919",dye:"Black dye"},
+  {name:"Brown",hex:"#805432",dye:"Brown dye"},
+  {name:"Red",hex:"#b02e26",dye:"Red dye"},
+  {name:"Orange",hex:"#f07613",dye:"Orange dye"},
+  {name:"Yellow",hex:"#f9c627",dye:"Yellow dye"},
+  {name:"Lime",hex:"#80c71f",dye:"Lime dye"},
+  {name:"Green",hex:"#5e7c16",dye:"Green dye"},
+  {name:"Cyan",hex:"#169c9c",dye:"Cyan dye"},
+  {name:"Light Blue",hex:"#3ab3da",dye:"Light blue dye"},
+  {name:"Blue",hex:"#3c44aa",dye:"Blue dye"},
+  {name:"Purple",hex:"#8932b8",dye:"Purple dye"},
+  {name:"Magenta",hex:"#c74ebd",dye:"Magenta dye"},
+  {name:"Pink",hex:"#f38baa",dye:"Pink dye"}
 ];
-const quantities=Object.fromEntries(colors.map(color=>[color.name,0]));
-let selected="White";
-const byId=id=>document.getElementById(id);
-const fmt=n=>n.toLocaleString("en-US");
-function stackText(n){const whole=Math.floor(n/64),rem=n%64;if(!whole)return fmt(rem)+" items";return fmt(whole)+" stack"+(whole===1?"":"s")+(rem?" + "+fmt(rem):"")}
 
-const swatches=byId("swatches");
-colors.forEach(color=>{
-  const button=document.createElement("button");
-  button.type="button";button.className="swatch";button.style.background=color.hex;
-  button.title=color.name+" concrete";button.setAttribute("aria-label","Select "+color.name+" concrete");
-  button.setAttribute("aria-pressed",String(color.name===selected));
-  button.addEventListener("click",()=>{selected=color.name;update()});
-  swatches.appendChild(button);
-});
+const quantities = Object.fromEntries(COLORS.map(color => [color.name, 0]));
+let selectedColor = "White";
+let freeStackColor = "White";
+const $ = id => document.getElementById(id);
+const format = value => Math.floor(value).toLocaleString("en-US");
+const colorInfo = name => COLORS.find(color => color.name === name);
 
-byId("controls").addEventListener("click",event=>{
-  const button=event.target.closest("button[data-delta]");
-  if(!button)return;
-  const delta=Number(button.dataset.delta);
-  quantities[selected]=Math.max(0,quantities[selected]+delta);
-  update();
-});
-byId("clearSelected").addEventListener("click",()=>{quantities[selected]=0;update()});
-
-function update(){
-  const color=colors.find(item=>item.name===selected);
-  const selectedAmount=quantities[selected];
-  byId("selectedDot").style.background=color.hex;
-  byId("selectedName").textContent=selected+" concrete";
-  byId("selectedAmount").textContent=fmt(selectedAmount);
-  document.querySelectorAll(".swatch").forEach((button,index)=>{
-    const active=colors[index].name===selected;
-    button.setAttribute("aria-pressed",String(active));
-    button.setAttribute("aria-label","Select "+colors[index].name+" concrete, "+fmt(quantities[colors[index].name])+" blocks in order");
-  });
-  document.querySelectorAll(".remove-btn").forEach(button=>{
-    const amount=Math.abs(Number(button.dataset.delta));
-    button.disabled=selectedAmount<amount;
-  });
-
-  let totalBlocks=0,totalSand=0,totalGravel=0,totalDye=0,totalPowder=0,totalBatches=0;
-  const lines=[];
-  colors.forEach(item=>{
-    const requested=quantities[item.name];
-    if(!requested)return;
-    const batches=Math.ceil(requested/8);
-    const powder=batches*8;
-    const sand=batches*4;
-    const gravel=batches*4;
-    totalBlocks+=requested;totalSand+=sand;totalGravel+=gravel;totalDye+=batches;totalPowder+=powder;totalBatches+=batches;
-    const extra=powder-requested;
-    const line=document.createElement("div");line.className="color-line";
-    const dot=document.createElement("span");dot.className="mini-dot";dot.style.background=item.hex;
-    const name=document.createElement("strong");name.textContent=item.name;
-    const detail=document.createElement("span");detail.className="line-detail";
-    detail.textContent=fmt(requested)+" blocks · "+fmt(batches)+" dye · "+(extra?fmt(extra)+" extra":"no extra");
-    line.append(dot,name,detail);lines.push(line);
-  });
-  byId("total").textContent=fmt(totalBlocks);
-  byId("sand").textContent=fmt(totalSand);byId("gravel").textContent=fmt(totalGravel);byId("dyeTotal").textContent=fmt(totalDye);
-  byId("sandStacks").textContent=stackText(totalSand);byId("gravelStacks").textContent=stackText(totalGravel);
-  byId("powder").textContent=fmt(totalPowder)+" concrete powder will be crafted.";
-  byId("math").textContent=totalBatches
-    ? fmt(totalBatches)+" total crafting batches across "+lines.length+" color"+(lines.length===1?"":"s")+" · 4 sand + 4 gravel + 1 dye per batch"
-    :"Each batch uses 4 sand + 4 gravel + 1 dye.";
-  const list=byId("colorList");list.replaceChildren();
-  if(lines.length){lines.forEach(line=>list.appendChild(line))}
-  else{const empty=document.createElement("div");empty.className="empty";empty.textContent="Your order is empty. Select a color and add blocks to begin.";list.appendChild(empty)}
+function setQuantity(color, value) {
+  quantities[color] = Math.max(0, Math.floor(Number(value) || 0));
 }
+
+function renderSwatches() {
+  const container = $("swatches");
+  container.replaceChildren();
+  COLORS.forEach(color => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "swatch";
+    button.style.backgroundColor = color.hex;
+    button.title = color.name + " concrete";
+    button.setAttribute("aria-label", "Select " + color.name + " concrete");
+    button.addEventListener("click", () => { selectedColor = color.name; update(); });
+    container.appendChild(button);
+  });
+}
+
+function adjustSelected(delta) {
+  setQuantity(selectedColor, quantities[selectedColor] + delta);
+  update();
+}
+
+$("stepControls").addEventListener("click", event => {
+  const button = event.target.closest("button[data-delta]");
+  if (button) {
+    const rawDelta = button.dataset.delta;
+    const delta = rawDelta === "shulker" ? STACKS_PER_SHULKER : rawDelta === "-shulker" ? -STACKS_PER_SHULKER : Number(rawDelta);
+    adjustSelected(delta);
+  }
+});
+
+function getCustomAmount() {
+  const value = Number($("customAmount").value);
+  if (!Number.isSafeInteger(value) || value < 1) {
+    $("customAmount").setCustomValidity("Enter a whole number of stacks greater than zero.");
+    $("customAmount").reportValidity();
+    return null;
+  }
+  $("customAmount").setCustomValidity("");
+  return value;
+}
+$("customAmount").addEventListener("input", () => $("customAmount").setCustomValidity(""));
+$("customAmount").addEventListener("keydown", event => {
+  if (event.key === "Enter") { const amount = getCustomAmount(); if (amount !== null) adjustSelected(amount); }
+});
+$("addCustom").addEventListener("click", () => { const amount = getCustomAmount(); if (amount !== null) adjustSelected(amount); });
+$("removeCustom").addEventListener("click", () => { const amount = getCustomAmount(); if (amount !== null) adjustSelected(-amount); });
+$("clearSelected").addEventListener("click", () => { setQuantity(selectedColor, 0); update(); });
+$("clearAll").addEventListener("click", () => { COLORS.forEach(color => setQuantity(color.name, 0)); update(); });
+$("freeColor").addEventListener("change", event => { freeStackColor = event.target.value; update(); });
+
+function update() {
+  const selected = colorInfo(selectedColor);
+  $("selectedDot").style.backgroundColor = selected.hex;
+  $("selectedName").textContent = selected.name + " concrete";
+  $("selectedAmount").textContent = format(quantities[selectedColor]);
+
+  [...$("swatches").children].forEach((button, index) => {
+    const color = COLORS[index];
+    button.setAttribute("aria-pressed", String(color.name === selectedColor));
+    button.classList.toggle("has-quantity", quantities[color.name] > 0);
+    button.setAttribute("aria-label", "Select " + color.name + " concrete, " + format(quantities[color.name]) + " paid stacks");
+  });
+
+  const paidStacks = COLORS.reduce((sum, color) => sum + quantities[color.name], 0);
+  const bulkQualified = paidStacks >= BULK_MINIMUM_PAID_STACKS;
+  const freeStacks = bulkQualified ? Math.floor(paidStacks / PAID_STACKS_PER_FREE_STACK) : 0;
+  const deliveredByColor = Object.fromEntries(COLORS.map(color => [
+    color.name,
+    quantities[color.name] + (freeStacks > 0 && color.name === freeStackColor ? freeStacks : 0)
+  ]));
+
+  const deliveredStacks = paidStacks + freeStacks;
+  const totalDiamonds = paidStacks * PRICE_PER_STACK;
+  const recipesPerStack = BLOCKS_PER_STACK / BLOCKS_PER_RECIPE;
+  const sandPerStack = recipesPerStack * SAND_PER_RECIPE;
+  const gravelPerStack = recipesPerStack * GRAVEL_PER_RECIPE;
+  const dyePerStack = recipesPerStack * DYE_PER_RECIPE;
+  const totalSand = deliveredStacks * sandPerStack;
+  const totalGravel = deliveredStacks * gravelPerStack;
+  const totalDyes = deliveredStacks * dyePerStack;
+
+  $("diamondTotal").textContent = format(totalDiamonds);
+  $("paidStacks").textContent = format(paidStacks);
+  $("freeStacks").textContent = format(freeStacks);
+  $("deliveredStacks").textContent = format(deliveredStacks);
+  $("sandTotal").textContent = format(totalSand);
+  $("gravelTotal").textContent = format(totalGravel);
+  $("dyeTotal").textContent = format(totalDyes);
+  $("resourceNote").textContent = format(deliveredStacks * BLOCKS_PER_STACK) +
+    " concrete blocks total (" + format(deliveredStacks) + " stacks). Totals include free stacks.";
+
+  if (paidStacks === 0) {
+    $("bulkMessage").innerHTML = "<strong>Bulk discount:</strong> Bulk orders are 9 or more paid stacks. Get 1 free stack for every 5 stacks bought.";
+  } else if (!bulkQualified) {
+    const remaining = BULK_MINIMUM_PAID_STACKS - paidStacks;
+    $("bulkMessage").innerHTML = "<strong>Not bulk yet:</strong> Add " + format(remaining) + " more paid stack" + (remaining === 1 ? "" : "s") + " to reach the 9-stack minimum.";
+  } else {
+    $("bulkMessage").innerHTML = "<strong>Bulk discount applied:</strong> " + format(freeStacks) + " free stack" + (freeStacks === 1 ? "" : "s") + " included. You pay only for the " + format(paidStacks) + " purchased stacks.";
+  }
+
+  $("freeColorWrap").hidden = freeStacks === 0;
+  if (freeStacks > 0) {
+    const select = $("freeColor");
+    const previous = freeStackColor;
+    select.replaceChildren();
+    COLORS.forEach(color => {
+      const option = document.createElement("option");
+      option.value = color.name;
+      option.textContent = color.name + " concrete";
+      select.appendChild(option);
+    });
+    select.value = previous;
+  }
+
+  const breakdown = $("colorBreakdown");
+  breakdown.replaceChildren();
+  const activeColors = COLORS.filter(color => deliveredByColor[color.name] > 0);
+  if (activeColors.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Your order is empty. Choose a color and add stacks to begin.";
+    breakdown.appendChild(empty);
+  } else {
+    activeColors.forEach(color => {
+      const paid = quantities[color.name];
+      const free = freeStacks > 0 && color.name === freeStackColor ? freeStacks : 0;
+      const delivered = paid + free;
+      const line = document.createElement("div");
+      line.className = "order-line";
+      const dot = document.createElement("span"); dot.className = "mini-dot"; dot.style.backgroundColor = color.hex;
+      const name = document.createElement("span"); name.className = "line-name"; name.textContent = color.name;
+      const qty = document.createElement("span"); qty.className = "line-qty";
+      qty.textContent = format(paid) + " paid" + (free ? " + " + format(free) + " free" : "");
+      const res = document.createElement("span"); res.className = "line-res";
+      res.textContent = format(delivered * dyePerStack) + " " + color.dye.toLowerCase();
+      line.append(dot, name, qty, res);
+      breakdown.appendChild(line);
+    });
+  }
+}
+
+renderSwatches();
 update();
 </script>
 </body>
